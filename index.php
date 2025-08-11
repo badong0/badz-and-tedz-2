@@ -11,26 +11,20 @@ require_once 'includes/classes/Auth.php';
 // Initialize authentication
 $auth = new Auth();
 
-// Get the base URL for this application
-function getBaseUrl() {
-    $protocol = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http';
-    $host = $_SERVER['HTTP_HOST'];
-    $script = $_SERVER['SCRIPT_NAME'];
-    $baseUrl = $protocol . '://' . $host . dirname($script);
-    return rtrim($baseUrl, '/');
-}
+// Get the base URL for this application - Fixed for subdirectory
+$protocol = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http';
+$host = $_SERVER['HTTP_HOST'];
+$baseUrl = $protocol . '://' . $host . '/badz-and-tedz-2';
 
 // Check if user is logged in
 if ($auth->isLoggedIn()) {
     // Redirect to appropriate dashboard based on user role
     $user = $auth->getCurrentUser();
-    $baseUrl = getBaseUrl();
-    $dashboardUrl = $baseUrl . '/dashboard/' . $user['role_name'] . '/';
+    $dashboardUrl = $baseUrl . '/dashboard/' . $user['role_name'] . '/index.php';
     header("Location: {$dashboardUrl}");
     exit;
 } else {
     // Redirect to login page
-    $baseUrl = getBaseUrl();
     header("Location: {$baseUrl}/login.php");
     exit;
 }

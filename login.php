@@ -11,20 +11,15 @@ require_once 'includes/classes/Auth.php';
 // Initialize authentication
 $auth = new Auth();
 
-// Get the base URL for this application
-function getBaseUrl() {
-    $protocol = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http';
-    $host = $_SERVER['HTTP_HOST'];
-    $script = $_SERVER['SCRIPT_NAME'];
-    $baseUrl = $protocol . '://' . $host . dirname($script);
-    return rtrim($baseUrl, '/');
-}
+// Get the base URL for this application - Fixed for subdirectory
+$protocol = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http';
+$host = $_SERVER['HTTP_HOST'];
+$baseUrl = $protocol . '://' . $host . '/badz-and-tedz-2';
 
 // Check if already logged in
 if ($auth->isLoggedIn()) {
     $user = $auth->getCurrentUser();
-    $baseUrl = getBaseUrl();
-    $dashboardUrl = $baseUrl . '/dashboard/' . $user['role_name'] . '/';
+    $dashboardUrl = $baseUrl . '/dashboard/' . $user['role_name'] . '/index.php';
     header("Location: {$dashboardUrl}");
     exit;
 }
@@ -72,7 +67,6 @@ if (isset($_SESSION['success_message'])) {
 
 // Generate CSRF token
 $csrf_token = $auth->generateCSRFToken();
-$baseUrl = getBaseUrl();
 ?>
 <!DOCTYPE html>
 <html lang="en">

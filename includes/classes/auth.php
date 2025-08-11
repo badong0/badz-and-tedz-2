@@ -342,14 +342,14 @@ class Auth {
     }
     
     /**
-     * Get base URL for the application
+     * Get base URL for the application - Fixed for subdirectory setup
      */
     private function getBaseUrl() {
         $protocol = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http';
         $host = $_SERVER['HTTP_HOST'];
-        $script = $_SERVER['SCRIPT_NAME'];
-        $baseUrl = $protocol . '://' . $host . dirname($script);
-        return rtrim($baseUrl, '/');
+        
+        // For your specific setup, use hardcoded path
+        return $protocol . '://' . $host . '/badz-and-tedz-2';
     }
     
     /**
@@ -397,18 +397,18 @@ class Auth {
     }
     
     /**
-     * Get dashboard URL based on user role
+     * Get dashboard URL based on user role - Fixed paths
      */
     private function getDashboardUrl($role) {
         $baseUrl = $this->getBaseUrl();
         $dashboardUrls = [
-            'owner' => $baseUrl . '/dashboard/owner/',
-            'admin' => $baseUrl . '/dashboard/admin/',
-            'hr' => $baseUrl . '/dashboard/hr/',
-            'employee' => $baseUrl . '/dashboard/employee/'
+            'owner' => $baseUrl . '/dashboard/owner/index.php',
+            'admin' => $baseUrl . '/dashboard/admin/index.php',
+            'hr' => $baseUrl . '/dashboard/hr/index.php',
+            'employee' => $baseUrl . '/dashboard/employee/index.php'
         ];
         
-        return $dashboardUrls[$role] ?? $baseUrl . '/dashboard/';
+        return $dashboardUrls[$role] ?? $baseUrl . '/dashboard/admin/index.php';
     }
     
     /**
